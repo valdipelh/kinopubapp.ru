@@ -1,0 +1,116 @@
+---
+import { KinopubDownloadCatalog } from "../data/KinopubDownloadCatalog";
+
+interface Props {
+  heading?: string;
+  compact?: boolean;
+}
+
+const { heading = "Ссылки на скачивание и вход", compact = false } = Astro.props;
+---
+
+<div class:list={["kp-dl", { "kp-dl--compact": compact }]}>
+  <h3 class="kp-dl__title">{heading}</h3>
+  <div class="kp-dl__cols">
+    <div>
+      <p class="kp-dl__label">Android — APK (пакет com.kinopub)</p>
+      <ul class="kp-dl__list">
+        {
+          KinopubDownloadCatalog.androidApk.map((l) => (
+            <li>
+              <a href={l.url} rel="noopener noreferrer" target="_blank">
+                {l.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+    <div>
+      <p class="kp-dl__label">Android TV — KINOPUB FAN</p>
+      <ul class="kp-dl__list">
+        {
+          KinopubDownloadCatalog.androidTvFan.map((l) => (
+            <li>
+              <a href={l.url} rel="noopener noreferrer" target="_blank">
+                {l.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+    <div>
+      <p class="kp-dl__label">Без установки — веб</p>
+      <ul class="kp-dl__list">
+        {
+          KinopubDownloadCatalog.web.map((l) => (
+            <li>
+              <a href={l.url} rel="noopener noreferrer" target="_blank">
+                {l.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+  <p class="kp-dl__note">
+    Устанавливайте APK только из источников, которым доверяете; сверяйте пакет и размер (~6.8 MB, Android 5.0+).
+  </p>
+</div>
+
+<style>
+  .kp-dl {
+    margin-top: 1.25rem;
+    padding: 1.15rem 1.2rem;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--color-border);
+    background: rgba(0, 0, 0, 0.22);
+  }
+  .kp-dl--compact {
+    margin-top: 0.75rem;
+    padding: 0.9rem 1rem;
+  }
+  .kp-dl__title {
+    margin: 0 0 0.85rem;
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+  .kp-dl__cols {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  }
+  .kp-dl__label {
+    margin: 0 0 0.4rem;
+    font-size: 0.72rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--color-muted);
+  }
+  .kp-dl__list {
+    margin: 0;
+    padding-left: 1.1rem;
+    color: var(--color-muted);
+    font-size: 0.9rem;
+    line-height: 1.55;
+  }
+  .kp-dl__list a {
+    color: var(--accent);
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .kp-dl__list a:hover {
+    text-decoration: underline;
+  }
+  .kp-dl__note {
+    margin: 0.9rem 0 0;
+    font-size: 0.78rem;
+    color: var(--color-muted);
+    line-height: 1.45;
+    max-width: 48rem;
+  }
+</style>

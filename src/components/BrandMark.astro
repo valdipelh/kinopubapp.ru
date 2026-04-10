@@ -1,0 +1,44 @@
+---
+import type { BrandMark as Mark } from "../data/StreamingMarket";
+
+interface Props {
+  mark: Mark;
+  size?: "sm" | "md" | "lg";
+}
+
+const { mark, size = "md" } = Astro.props;
+const dim =
+  size === "sm" ? "2.25rem" : size === "lg" ? "3.25rem" : "2.75rem";
+const font =
+  size === "sm" ? "0.65rem" : size === "lg" ? "0.95rem" : "0.78rem";
+---
+
+<span
+  class="brand-mark"
+  style={`--bm-size:${dim};--bm-font:${font};background:${mark.gradient}`}
+  title={mark.slug}
+  aria-hidden="true"
+>
+  <span class="brand-mark__inner">{mark.shortLabel}</span>
+</span>
+
+<style>
+  .brand-mark {
+    display: inline-grid;
+    place-items: center;
+    width: var(--bm-size);
+    height: var(--bm-size);
+    border-radius: 0.85rem;
+    box-shadow:
+      0 0 0 1px rgba(255, 255, 255, 0.12),
+      0 8px 24px rgba(0, 0, 0, 0.35);
+    flex-shrink: 0;
+  }
+  .brand-mark__inner {
+    font-size: var(--bm-font);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: #fff;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+  }
+</style>

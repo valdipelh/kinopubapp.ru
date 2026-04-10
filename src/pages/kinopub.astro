@@ -1,0 +1,96 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import KinopubDownloadSection from "../components/KinopubDownloadSection.astro";
+
+const title = "Kinopub App — Android APK, веб, TV (kino.pub) | kinopubapp.ru";
+const description =
+  "Полный разбор приложений Kinopub (kino.pub) в 2026: Android APK, Android TV, веб-версия, iOS и Apple TV. Официальных приложений в сторах нет — только APK и обходные пути.";
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  headline: title,
+  description,
+  author: { "@type": "Organization", name: "kinopubapp.ru" },
+  dateModified: "2026-04-10",
+  mainEntityOfPage: "https://kinopubapp.ru/kinopub",
+};
+---
+
+<BaseLayout title={title} description={description} jsonLd={jsonLd} canonicalPath="/kinopub">
+  <section class="section hero section--tight">
+    <h1 class="hero__title">Kinopub App — платформы и приложения</h1>
+    <p class="hero__lead">
+      <strong style="color: var(--color-text)">Kinopub (kino.pub)</strong> — стриминг фильмов и сериалов по подписке. В Google Play и App Store официальных приложений нет: используются APK и сторонние клиенты.
+    </p>
+  </section>
+
+  <section class="section prose">
+    <h2 class="section-title">Android (основное приложение)</h2>
+    <ul class="list-check">
+      <li>Тип: APK (ручная установка), версии ~1.33+</li>
+      <li>Смартфоны и планшеты</li>
+      <li>Онлайн-просмотр, озвучки (LostFilm, Кубик и др.), субтитры</li>
+      <li>HD / Full HD / 4K, избранное и история</li>
+    </ul>
+    <p>
+      APK обычно ~6.8 MB, Android 5.0+. Скачивание — только с проверенных сторонних каталогов (например, APKPure и аналоги); всегда сверяйте пакет <code>com.kinopub</code> и источник.
+    </p>
+    <KinopubDownloadSection />
+
+    <h2 class="subsection-title">Android TV / TV Box</h2>
+    <p>
+      Неофициальный клиент <strong>KINOPUB FAN</strong> заточен под пульт и большой экран; стабильность может отличаться. Распространяется через каталоги вроде appteka.store и часто через Telegram — версии не всегда совпадают.
+    </p>
+
+    <h2 class="subsection-title">iOS и Apple TV</h2>
+    <p>
+      Официального приложения нет. Варианты: Safari (веб), sideload (AltStore / Scarlet), редко TestFlight. Для Apple TV — только неофициальные сборки и dev-аккаунты; как основной сценарий не рекомендуется.
+    </p>
+
+    <h2 class="subsection-title">Web</h2>
+    <p>
+      Полный функционал в браузере: <a href="https://kino.pub" rel="noopener noreferrer" target="_blank" style="color:var(--accent)">kino.pub</a>. Иногда может понадобиться VPN в зависимости от региона и сети.
+    </p>
+
+    <h2 class="section-title">Smart TV (сводка)</h2>
+    <div class="compare-wrap" style="margin-top:1rem;">
+      <table class="compare" style="min-width:0;">
+        <thead>
+          <tr>
+            <th>Платформа</th>
+            <th>Поддержка</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Android TV</td><td>Да (APK / фан-клиенты)</td></tr>
+          <tr><td>Samsung Tizen</td><td>Нет</td></tr>
+          <tr><td>LG webOS</td><td>Нет</td></tr>
+          <tr><td>Apple TV</td><td>Только неофициально</td></tr>
+          <tr><td>Chromecast</td><td>Через Android</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 class="subsection-title">Важно</h2>
+    <ul class="list-check">
+      <li>Нет в Google Play / App Store</li>
+      <li>APK только со сторонних сайтов — проверяйте источник</li>
+      <li>Нужна подписка; возможен VPN</li>
+    </ul>
+
+    <h2 class="section-title">Итог по платформам</h2>
+    <div class="card-grid">
+      <article class="card"><h3 class="card__title">Android</h3><p class="card__text">Лучший вариант для Kinopub.</p></article>
+      <article class="card"><h3 class="card__title">Android TV</h3><p class="card__text">Хорошо при стабильной сборке клиента.</p></article>
+      <article class="card"><h3 class="card__title">Web</h3><p class="card__text">Универсально.</p></article>
+      <article class="card"><h3 class="card__title">iOS / Apple TV</h3><p class="card__text">Только обходные пути.</p></article>
+    </div>
+
+    <p style="margin-top:2rem;">
+      <a href="/alternativa" style="color:var(--accent);font-weight:600;">Все альтернативы (страницы по сервисам) →</a>
+      {" · "}
+      <a href="/sravnenie" style="color:var(--accent);font-weight:600;">Таблица сравнения →</a>
+    </p>
+  </section>
+</BaseLayout>

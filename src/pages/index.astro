@@ -1,0 +1,304 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { BrandMarkRegistry } from "../data/StreamingMarket";
+import { HomeAlternativesBlock } from "../data/HomeAlternativesBlock";
+import BrandMark from "../components/BrandMark.astro";
+import KinopubDownloadSection from "../components/KinopubDownloadSection.astro";
+
+const title =
+  "Приложения Kinopub — Android APK, веб, TV | kinopubapp.ru — альтернативы SeriesCast, Lampa, Кинопоиск HD";
+const description =
+  "Приложения Kinopub (kino.pub): ссылки на APK и TV, веб kino.pub. SeriesCast как главная альтернатива (триал без карты), плюс Lampa и Кинопоиск HD — отдельные страницы.";
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  name: title,
+  description,
+  url: "https://kinopubapp.ru/",
+  isPartOf: { "@type": "WebSite", name: "kinopubapp.ru", url: "https://kinopubapp.ru/" },
+  about: { "@type": "Thing", name: "Приложения Kinopub и альтернативы" },
+};
+
+const kpMark = BrandMarkRegistry.resolve("kinopub");
+const altRows = HomeAlternativesBlock.rows();
+const scRow = altRows.find((r) => r.id === "seriescast");
+const restAlts = altRows.filter((r) => r.id !== "seriescast");
+const scMark = BrandMarkRegistry.resolve("seriescast");
+const scExtra = HomeAlternativesBlock.extraNoteFor("seriescast");
+---
+
+<BaseLayout title={title} description={description} jsonLd={jsonLd}>
+  <section class="section section--tight hero">
+    <p class="hero__eyebrow">kinopubapp.ru · обзор 2026</p>
+    <h1 class="hero__title">Приложения Kinopub</h1>
+    <p class="hero__lead">
+      <strong style="color: var(--color-text)">Kinopub (kino.pub)</strong> — стриминг фильмов и сериалов по подписке. В Google Play и App Store официальных приложений нет: используются APK и сторонние клиенты. Ниже — кратко то же, что на странице
+      <a href="/kinopub" style="color: var(--accent); font-weight: 600;">/kinopub</a>, ссылки на скачивание и альтернативы.
+    </p>
+    <div class="btn-row">
+      <a class="btn btn--primary" href="/kinopub">Всё про приложения Kinopub</a>
+      <a class="btn btn--ghost" href="/sravnenie">Сравнение всех сервисов</a>
+      <a class="btn btn--ghost" href="/alternativa">Все альтернативы</a>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="kinopub-main">
+    <div class="highlight-panel home-kinopub-panel">
+      <div class="highlight-panel__inner">
+        <div class="home-kinopub-panel__head">
+          <BrandMark mark={kpMark} size="lg" />
+          <h2 id="kinopub-main" class="home-kinopub-panel__title">Основное: приложения и платформы</h2>
+        </div>
+        <p class="home-kinopub-panel__lead">
+          Главный сценарий — <strong style="color: var(--color-text)">Android</strong>: APK (ручная установка, ~1.33+), онлайн-просмотр, озвучки (LostFilm, Кубик и др.), субтитры, HD / Full HD / 4K, избранное и история. APK ~6.8 MB, Android 5.0+; пакет
+          <code>com.kinopub</code>, источник APK — только проверенный.
+        </p>
+        <KinopubDownloadSection />
+        <div class="home-kinopub-grid">
+          <div>
+            <h3 class="home-kinopub-sub">Android TV / TV Box</h3>
+            <p class="home-kinopub-text">
+              Неофициальный <strong>KINOPUB FAN</strong> под пульт и большой экран; стабильность может отличаться (см. ссылку Appteka выше и Telegram).
+            </p>
+          </div>
+          <div>
+            <h3 class="home-kinopub-sub">Web</h3>
+            <p class="home-kinopub-text">
+              Полный функционал в браузере — ссылка «Веб-версия kino.pub» в блоке загрузок. Иногда нужен VPN.
+            </p>
+          </div>
+          <div>
+            <h3 class="home-kinopub-sub">iOS и Apple TV</h3>
+            <p class="home-kinopub-text">
+              Официального приложения нет: Safari, sideload (AltStore / Scarlet), редко TestFlight. Apple TV — только неофициально, не как основной вариант.
+            </p>
+          </div>
+        </div>
+        <div class="compare-wrap home-mini-table">
+          <table class="compare home-mini-table__table">
+            <thead>
+              <tr>
+                <th>Платформа</th>
+                <th>Поддержка</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Android TV</td><td>Да (APK / фан-клиенты)</td></tr>
+              <tr><td>Samsung Tizen / LG webOS</td><td>Нет</td></tr>
+              <tr><td>Apple TV</td><td>Только неофициально</td></tr>
+              <tr><td>Chromecast</td><td>Через Android</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <ul class="list-check home-kinopub-list">
+          <li>Нет в Google Play / App Store</li>
+          <li>APK только со сторонних сайтов — проверяйте источник</li>
+          <li>Нужна подписка; возможен VPN</li>
+        </ul>
+        <p class="home-kinopub-more">
+          <a class="btn btn--ghost" href="/kinopub">Подробнее: установка, Smart TV, итоги по платформам</a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="alternatives-title">
+    <h2 id="alternatives-title" class="section-title">Альтернативы Kinopub</h2>
+    <p style="margin: -0.5rem 0 1.25rem; color: var(--color-muted); max-width: 42rem; font-size: 0.98rem;">
+      <strong style="color: var(--color-text)">SeriesCast</strong> вынесен отдельно — по цене и сценарию входа (триал через бота). Ниже ещё два частых варианта сравнения.
+    </p>
+
+    {
+      scRow ? (
+        <div class="highlight-panel home-sc-feature" id="seriescast-alt">
+          <div class="highlight-panel__inner">
+            <div class="home-sc-feature__head">
+              <BrandMark mark={scMark} size="lg" />
+              <div>
+                <p class="home-sc-feature__badge">Главная альтернатива</p>
+                <h3 class="home-sc-feature__title">{scRow.name}</h3>
+              </div>
+            </div>
+            <p class="home-sc-feature__meta">
+              {scRow.kind} · {scRow.priceRubPerMonth} · реклама: {scRow.ads}
+            </p>
+            <p class="home-sc-feature__text">{scRow.seoHint}</p>
+            {scExtra ? (
+              <p class="home-sc-feature__trial">
+                <strong style="color: var(--color-text)">Триал:</strong> {scExtra}
+              </p>
+            ) : null}
+            <div class="btn-row">
+              <a class="btn btn--primary" href="/alternativa/seriescast/">
+                Обзор SeriesCast на сайте
+              </a>
+              <a class="btn btn--ghost" href={scRow.url} rel="noopener noreferrer" target="_blank">
+                Сайт seriescast.ru ↗
+              </a>
+              <a class="btn btn--ghost" href="/seriescast">
+                Как подключить бота
+              </a>
+            </div>
+          </div>
+        </div>
+      ) : null
+    }
+
+    <h3 class="home-other-alts-title">Ещё альтернативы</h3>
+    <div class="card-grid home-alt-grid">
+      {
+        restAlts.map((row) => {
+          const mark = BrandMarkRegistry.resolve(row.id);
+          return (
+            <article class="card home-alt-card">
+              <div class="home-alt-card__top">
+                <BrandMark mark={mark} size="md" />
+                <h3 class="card__title home-alt-card__name">{row.name}</h3>
+              </div>
+              <p class="home-alt-meta">
+                {row.kind} · {row.priceRubPerMonth} · реклама: {row.ads}
+              </p>
+              <p class="card__text">{row.seoHint}</p>
+              <p style="margin: 0.85rem 0 0; display: flex; flex-wrap: wrap; gap: 0.65rem 1rem;">
+                <a href={`/alternativa/${row.id}/`} style="color: var(--accent); font-weight: 600; text-decoration: none;">
+                  Обзор на kinopubapp.ru →
+                </a>
+                <a href={row.url} rel="noopener noreferrer" target="_blank" style="color: var(--color-muted); font-weight: 600; text-decoration: none;">
+                  Официальный сайт ↗
+                </a>
+              </p>
+            </article>
+          );
+        })
+      }
+    </div>
+    <p style="margin-top: 1.5rem;">
+      <a href="/alternativa" style="color: var(--accent); font-weight: 600;">Все альтернативы (список) →</a>
+      {" · "}
+      <a href="/sravnenie" style="color: var(--accent); font-weight: 600;">Полная таблица →</a>
+    </p>
+  </section>
+</BaseLayout>
+
+<style>
+  .home-kinopub-panel {
+    margin-top: 0;
+  }
+  .home-kinopub-panel__head {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    flex-wrap: wrap;
+  }
+  .home-kinopub-panel__title {
+    margin: 0;
+    font-size: 1.35rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+  }
+  .home-kinopub-panel__lead {
+    margin: 0;
+    color: var(--color-muted);
+    font-size: 0.98rem;
+    line-height: 1.65;
+    max-width: 52rem;
+  }
+  .home-kinopub-grid {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+    margin-top: 1rem;
+  }
+  .home-kinopub-sub {
+    margin: 0 0 0.35rem;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--color-text);
+  }
+  .home-kinopub-text {
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--color-muted);
+    line-height: 1.55;
+  }
+  .home-mini-table {
+    margin-top: 1.25rem;
+  }
+  .home-mini-table__table {
+    min-width: 0;
+  }
+  .home-kinopub-list {
+    margin-top: 1rem;
+  }
+  .home-kinopub-more {
+    margin: 1rem 0 0;
+  }
+  .home-sc-feature {
+    margin-bottom: 1.75rem;
+  }
+  .home-sc-feature__head {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+  .home-sc-feature__badge {
+    margin: 0;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #c4b5fd;
+  }
+  .home-sc-feature__title {
+    margin: 0.15rem 0 0;
+    font-size: 1.45rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+  }
+  .home-sc-feature__meta {
+    margin: 0.5rem 0 0;
+    font-size: 0.82rem;
+    color: var(--color-muted);
+  }
+  .home-sc-feature__text {
+    margin: 0.65rem 0 0;
+    color: var(--color-muted);
+    font-size: 0.98rem;
+    line-height: 1.55;
+    max-width: 48rem;
+  }
+  .home-sc-feature__trial {
+    margin: 0.75rem 0 0;
+    font-size: 0.92rem;
+    color: var(--color-muted);
+    line-height: 1.5;
+    max-width: 44rem;
+  }
+  .home-other-alts-title {
+    margin: 0 0 1rem;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--color-muted);
+  }
+  .home-alt-grid {
+    grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  }
+  .home-alt-card__top {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    margin-bottom: 0.35rem;
+  }
+  .home-alt-card__name {
+    margin: 0;
+    font-size: 1.05rem;
+  }
+  .home-alt-meta {
+    margin: 0 0 0.5rem;
+    font-size: 0.78rem;
+    color: var(--color-muted);
+    letter-spacing: 0.02em;
+  }
+</style>

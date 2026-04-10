@@ -1,0 +1,82 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { BrandMarkRegistry, StreamingMarketCatalog } from "../data/StreamingMarket";
+import { SeriesCastOffer } from "../data/SeriesCastOffer";
+import BrandMark from "../components/BrandMark.astro";
+import SeriesCastInstruction from "../components/SeriesCastInstruction.astro";
+
+const title =
+  "SeriesCast — альтернатива Kinopub: цена, функции, триал без карты | kinopubapp.ru";
+const description =
+  "SeriesCast.ru: дешевле многих стримингов, без рекламы в платном сценарии, удобный каталог. 3 дня бесплатно при подключении Telegram-бота — без ввода банковской карты.";
+
+const sc = StreamingMarketCatalog.seriescast;
+const kp = StreamingMarketCatalog.kinopub;
+const scMark = BrandMarkRegistry.resolve("seriescast");
+const kpMark = BrandMarkRegistry.resolve("kinopub");
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Product",
+  name: "SeriesCast",
+  description,
+  brand: { "@type": "Brand", name: "SeriesCast" },
+  offers: sc
+    ? {
+        "@type": "Offer",
+        priceCurrency: "RUB",
+        description: sc.priceRubPerMonth,
+        url: SeriesCastOffer.siteUrl,
+      }
+    : undefined,
+};
+---
+
+<BaseLayout title={title} description={description} jsonLd={jsonLd} canonicalPath="/seriescast">
+  <section class="section hero section--tight">
+    <p style="margin:0 0 0.75rem;font-size:0.9rem;">
+      <a href="/alternativa/seriescast/" style="color: var(--accent); font-weight: 600;">Краткая карточка SeriesCast →</a>
+      {" · "}
+      <a href="/alternativa" style="color: var(--color-muted); font-weight: 600;">Все альтернативы</a>
+    </p>
+    <div style="display:flex;align-items:center;gap:0.9rem;flex-wrap:wrap;">
+      <BrandMark mark={scMark} size="lg" />
+      <h1 class="hero__title" style="margin:0;">SeriesCast как альтернатива Kinopub</h1>
+    </div>
+    <p class="hero__lead">
+      SeriesCast — один из сильных вариантов в нише «без навязчивой рекламы и без цен больших платформ»: ниже типичных ~499–799 ₽ у мейнстрим-сервисов, при этом понятный UX и свежие релизы (по заявлению сервиса).
+    </p>
+  </section>
+
+  <section class="section prose" style="padding-top:0;">
+    <h2 class="section-title">Цена и позиционирование</h2>
+    <p>
+      В обзорной таблице рынка для SeriesCast указан диапазон <strong style="color:var(--color-text)">{sc?.priceRubPerMonth ?? "~0–300 ₽"}</strong> при отсутствии рекламы в платной модели.       У Kinopub
+      <span class="inline-mark"><BrandMark mark={kpMark} size="sm" /></span>
+      типично <strong style="color:var(--color-text)">{kp?.priceRubPerMonth ?? "~150–300 ₽"}</strong> — близко по нижней границе, но у SeriesCast выделим прозрачный онбординг через бота и триал без карты.
+    </p>
+
+    <h2 class="section-title">Бесплатный триал через бота</h2>
+    <p>
+      По инструкции сервиса: регистрация на {SeriesCastOffer.siteUrl}, подтверждение e-mail, затем подключение Telegram-бота — открывается пробный доступ на <strong style="color:var(--color-text)">{SeriesCastOffer.trialDays} дня</strong>. <strong style="color:var(--color-text)">Без привязки карты</strong> и без ввода платёжных реквизитов на старте.
+    </p>
+    <p style="color:var(--color-muted);margin-bottom:0;">
+      <strong style="color:var(--color-text);">Триал:</strong> {SeriesCastOffer.summaryLine()}
+    </p>
+
+    <SeriesCastInstruction
+      heading="Пошаговая инструкция со скриншотами"
+      intro="Те же шаги, что в seriescast/seriescast.md: форма регистрации, экран подтверждения почты, настройки с кнопкой «Подключить бота». Ниже — обзорный скриншот каталога."
+    />
+
+    <div class="btn-row" style="margin-top:1.5rem;">
+      <a class="btn btn--primary" href={SeriesCastOffer.siteUrl} rel="noopener noreferrer" target="_blank">Открыть seriescast.ru</a>
+      <a class="btn btn--ghost" href="/sravnenie">Сравнить с другими сервисами</a>
+    </div>
+
+    <h2 class="section-title">Когда смотреть Kinopub</h2>
+    <p>
+      Kinopub остаётся удобным для зрителей, которым важны конкретные озвучки и привычный Android-клиент. Если же приоритет — мягкий вход, триал без карты и конкурентная цена, SeriesCast логично протестировать первым.
+    </p>
+  </section>
+</BaseLayout>

@@ -1,0 +1,104 @@
+---
+const path = Astro.url.pathname;
+const links = [
+  { href: "/", label: "Главная" },
+  { href: "/kinopub", label: "Kinopub App" },
+  { href: "/alternativa", label: "Альтернативы" },
+  { href: "/sravnenie", label: "Сравнение" },
+  { href: "/seriescast", label: "SeriesCast" },
+];
+---
+
+<header class="shell-header">
+  <div class="shell-header__inner">
+    <a class="shell-header__logo" href="/">
+      <span class="shell-header__logo-mark" aria-hidden="true">K</span>
+      <span class="shell-header__logo-text">kinopubapp.ru</span>
+    </a>
+    <nav class="shell-header__nav" aria-label="Основное меню">
+      {
+        links.map((l) => (
+          <a
+            href={l.href}
+            class:list={["shell-header__link", { "is-active": path === l.href }]}
+          >
+            {l.label}
+          </a>
+        ))
+      }
+    </nav>
+  </div>
+</header>
+
+<style>
+  .shell-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    backdrop-filter: blur(16px);
+    background: color-mix(in oklab, var(--color-bg) 82%, transparent);
+    border-bottom: 1px solid var(--color-border);
+  }
+  .shell-header__inner {
+    max-width: var(--layout-max);
+    margin: 0 auto;
+    padding: 0.85rem 1.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+  .shell-header__logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    color: var(--color-text);
+    text-decoration: none;
+  }
+  .shell-header__logo-mark {
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 0.65rem;
+    background: var(--accent-gradient);
+    color: #fff;
+    font-size: 1rem;
+    font-weight: 800;
+    box-shadow: var(--shadow-glow);
+  }
+  .shell-header__logo-text {
+    font-size: 1.05rem;
+  }
+  .shell-header__nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem 1rem;
+    justify-content: flex-end;
+  }
+  .shell-header__link {
+    font-size: 0.92rem;
+    color: var(--color-muted);
+    text-decoration: none;
+    padding: 0.35rem 0.5rem;
+    border-radius: 0.5rem;
+    transition:
+      color 0.15s ease,
+      background 0.15s ease;
+  }
+  .shell-header__link:hover {
+    color: var(--color-text);
+    background: rgba(255, 255, 255, 0.04);
+  }
+  .shell-header__link.is-active {
+    color: var(--color-text);
+    background: rgba(99, 102, 241, 0.12);
+  }
+  @media (max-width: 640px) {
+    .shell-header__logo-text {
+      display: none;
+    }
+  }
+</style>

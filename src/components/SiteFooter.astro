@@ -1,0 +1,38 @@
+---
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <p class="site-footer__note">
+      Материалы носят информационный характер. Цены и условия сервисов могут меняться — уточняйте на официальных сайтах.
+    </p>
+    <p class="site-footer__copy">© {year} kinopubapp.ru</p>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    margin-top: auto;
+    border-top: 1px solid var(--color-border);
+    background: rgba(0, 0, 0, 0.2);
+  }
+  .site-footer__inner {
+    max-width: var(--layout-max);
+    margin: 0 auto;
+    padding: 2rem 1.25rem;
+    display: grid;
+    gap: 0.75rem;
+  }
+  .site-footer__note {
+    font-size: 0.85rem;
+    color: var(--color-muted);
+    line-height: 1.55;
+    max-width: 56rem;
+  }
+  .site-footer__copy {
+    font-size: 0.8rem;
+    color: var(--color-muted);
+    opacity: 0.85;
+  }
+</style>

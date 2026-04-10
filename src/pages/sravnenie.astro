@@ -1,0 +1,36 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import ComparisonTable from "../components/ComparisonTable.astro";
+
+const title =
+  "Сравнение онлайн-кинотеатров 2026 — цены, реклама, Kinopub и SeriesCast | kinopubapp.ru";
+const description =
+  "Таблица сервисов: Кинопоиск, Okko, IVI, Netflix, Kinopub, SeriesCast, бесплатные сайты с рекламой. Цены в ₽/мес, тип, реклама — для выбора альтернативы Kinopub.";
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  name: "Сравнение стриминговых сервисов",
+  description,
+  url: "https://kinopubapp.ru/sravnenie",
+  numberOfItems: 30,
+};
+---
+
+<BaseLayout title={title} description={description} jsonLd={jsonLd} canonicalPath="/sravnenie">
+  <section class="section hero section--tight">
+    <h1 class="hero__title">Сравнение всех площадок (2026)</h1>
+    <p class="hero__lead">
+      Актуальные ориентиры по ценам и рекламе. Строка <strong style="color:var(--color-text)">SeriesCast</strong> выделена — как фокусная альтернатива по соотношению цены и функционала; уточняйте условия на официальных сайтах.
+    </p>
+  </section>
+
+  <section class="section" style="padding-top:0;">
+    <ComparisonTable />
+    <p style="margin-top:1.25rem;font-size:0.88rem;color:var(--color-muted);max-width:48rem;">
+      Название сервиса ведёт на <a href="/alternativa" style="color:var(--accent);">краткую страницу на kinopubapp.ru</a>, ссылка «сайт ↗» — на официальный сайт. Данные для обзора, уточняйте у операторов. Про триал SeriesCast:{" "}
+      <a href="/seriescast" style="color:var(--accent);">инструкция</a>,{" "}
+      <a href="/alternativa/seriescast/" style="color:var(--accent);">карточка</a>.
+    </p>
+  </section>
+</BaseLayout>

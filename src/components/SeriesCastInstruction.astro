@@ -1,0 +1,162 @@
+---
+import { SeriesCastInstructionCatalog } from "../data/SeriesCastInstructionCatalog";
+
+interface Props {
+  showHero?: boolean;
+  heading?: string;
+  intro?: string;
+}
+
+const { showHero = true, heading = "Инструкция: регистрация и триал", intro } = Astro.props;
+
+const steps = SeriesCastInstructionCatalog.steps;
+const hero = SeriesCastInstructionCatalog.heroImageUrl;
+---
+
+<div class="sc-guide">
+  {
+    showHero ? (
+      <figure class="sc-guide__hero">
+        <img
+          src={hero}
+          width={1200}
+          height={675}
+          loading="eager"
+          decoding="async"
+          alt="Интерфейс SeriesCast: каталог сериалов и отслеживание просмотра"
+          class="sc-guide__hero-img"
+        />
+        <figcaption class="sc-guide__hero-cap">Каталог и трекинг прогресса в SeriesCast</figcaption>
+      </figure>
+    ) : null
+  }
+
+  <h2 class="sc-guide__title">{heading}</h2>
+  {
+    intro ? (
+      <p class="sc-guide__intro">{intro}</p>
+    ) : null
+  }
+
+  <ol class="sc-guide__steps">
+    {
+      steps.map((step) => (
+        <li class="sc-guide__step">
+          <div class="sc-guide__step-head">
+            <span class="sc-guide__step-num" aria-hidden="true">
+              {step.order}
+            </span>
+            <div>
+              <h3 class="sc-guide__step-title">{step.title}</h3>
+              <p class="sc-guide__step-text">{step.description}</p>
+            </div>
+          </div>
+          <figure class="sc-guide__fig">
+            <img
+              src={step.imageUrl}
+              width={960}
+              height={540}
+              loading="lazy"
+              decoding="async"
+              alt={step.imageAlt}
+              class="sc-guide__img"
+            />
+          </figure>
+        </li>
+      ))
+    }
+  </ol>
+</div>
+
+<style>
+  .sc-guide {
+    margin-top: 1.5rem;
+  }
+  .sc-guide__hero {
+    margin: 0 0 1.75rem;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    border: 1px solid var(--color-border);
+    background: rgba(0, 0, 0, 0.25);
+  }
+  .sc-guide__hero-img {
+    display: block;
+    width: 100%;
+    height: auto;
+    vertical-align: middle;
+  }
+  .sc-guide__hero-cap {
+    margin: 0;
+    padding: 0.65rem 1rem;
+    font-size: 0.85rem;
+    color: var(--color-muted);
+    text-align: center;
+  }
+  .sc-guide__title {
+    margin: 0 0 0.75rem;
+    font-size: 1.35rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+  }
+  .sc-guide__intro {
+    margin: 0 0 1.25rem;
+    color: var(--color-muted);
+    font-size: 0.98rem;
+    line-height: 1.6;
+    max-width: 44rem;
+  }
+  .sc-guide__steps {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 2rem;
+  }
+  .sc-guide__step {
+    margin: 0;
+  }
+  .sc-guide__step-head {
+    display: flex;
+    gap: 0.85rem;
+    align-items: flex-start;
+    margin-bottom: 0.85rem;
+  }
+  .sc-guide__step-num {
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 0.5rem;
+    font-size: 0.95rem;
+    font-weight: 800;
+    color: #fff;
+    background: var(--accent-gradient);
+    box-shadow: var(--shadow-glow);
+  }
+  .sc-guide__step-title {
+    margin: 0 0 0.35rem;
+    font-size: 1.05rem;
+    font-weight: 700;
+  }
+  .sc-guide__step-text {
+    margin: 0;
+    font-size: 0.92rem;
+    color: var(--color-muted);
+    line-height: 1.55;
+    max-width: 42rem;
+  }
+  .sc-guide__fig {
+    margin: 0;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    border: 1px solid var(--color-border);
+    background: rgba(0, 0, 0, 0.2);
+  }
+  .sc-guide__img {
+    display: block;
+    width: 100%;
+    height: auto;
+    vertical-align: middle;
+  }
+</style>

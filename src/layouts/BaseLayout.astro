@@ -1,0 +1,80 @@
+---
+import SiteHeader from "../components/SiteHeader.astro";
+import SiteFooter from "../components/SiteFooter.astro";
+import "../styles/global.css";
+
+interface Props {
+  title: string;
+  description: string;
+  canonicalPath?: string;
+  ogImage?: string;
+  jsonLd?: Record<string, unknown>;
+}
+
+const {
+  title,
+  description,
+  canonicalPath = Astro.url.pathname,
+  ogImage = "/og-default.svg",
+  jsonLd,
+} = Astro.props;
+
+const site = "https://kinopubapp.ru";
+const canonical = new URL(canonicalPath, site).toString();
+const fullOg = new URL(ogImage, site).toString();
+
+const defaultJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: "kinopubapp.ru",
+  url: site,
+  description:
+    "Kinopub: приложения, платформы и сравнение с конкурентами. Акцент на SeriesCast как доступной альтернативе.",
+  inLanguage: "ru-RU",
+};
+
+const mergedLd = jsonLd ?? defaultJsonLd;
+---
+
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="robots" content="index,follow" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="ru_RU" />
+    <meta property="og:site_name" content="kinopubapp.ru" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={fullOg} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={fullOg} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <meta name="theme-color" content="#0c0f1a" />
+    <script type="application/ld+json" set:html={JSON.stringify(mergedLd)} />
+  </head>
+  <body>
+    <div class="page-root">
+      <div class="page-root__glow" aria-hidden="true"></div>
+      <SiteHeader />
+      <main class="page-main">
+        <slot />
+      </main>
+      <SiteFooter />
+    </div>
+  </body>
+</html>

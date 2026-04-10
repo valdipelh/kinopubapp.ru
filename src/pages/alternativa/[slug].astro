@@ -1,0 +1,130 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import BrandMark from "../../components/BrandMark.astro";
+import { BrandMarkRegistry, StreamingMarketCatalog } from "../../data/StreamingMarket";
+import { AlternativaPageModel } from "../../data/AlternativaPageModel";
+import { SeriesCastOffer } from "../../data/SeriesCastOffer";
+import SeriesCastInstruction from "../../components/SeriesCastInstruction.astro";
+
+export function getStaticPaths() {
+  return StreamingMarketCatalog.all.map((row) => ({
+    params: { slug: row.id },
+  }));
+}
+
+const { slug } = Astro.params;
+const row = AlternativaPageModel.bySlug(slug ?? "");
+if (!row) {
+  throw new Error(`Неизвестная альтернатива: ${slug}`);
+}
+
+const title = AlternativaPageModel.pageTitle(row.name);
+const description = AlternativaPageModel.pageDescription(row);
+const mark = BrandMarkRegistry.resolve(row.id);
+const groupTitle = AlternativaPageModel.groupTitle(row.group);
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  name: title,
+  description,
+  url: `https://kinopubapp.ru/alternativa/${row.id}/`,
+  isPartOf: { "@type": "WebSite", name: "kinopubapp.ru", url: "https://kinopubapp.ru/" },
+  about: { "@type": "Thing", name: row.name },
+};
+
+const isSeriesCast = row.id === "seriescast";
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  jsonLd={jsonLd}
+  canonicalPath={`/alternativa/${row.id}/`}
+>
+  <section class="section hero section--tight">
+    <div class="alt-hero-top">
+      <BrandMark mark={mark} size="lg" />
+      <p class="alt-hero-eyebrow">{groupTitle}</p>
+    </div>
+    <h1 class="hero__title">{row.name}</h1>
+    <p class="hero__lead">
+      {row.seoHint} Официальный сайт:{" "}
+      <a href={row.url} rel="noopener noreferrer" target="_blank" style="color: var(--accent); font-weight: 600;"
+        >{row.hostname}</a
+      >
+    </p>
+    <div class="btn-row">
+      <a class="btn btn--primary" href={row.url} rel="noopener noreferrer" target="_blank">Перейти на сайт</a>
+      <a class="btn btn--ghost" href="/sravnenie">Сравнение всех сервисов</a>
+      <a class="btn btn--ghost" href="/kinopub">Приложения Kinopub</a>
+    </div>
+  </section>
+
+  <section class="section prose" style="padding-top: 0;">
+    <div class="card alt-facts">
+      <h2 class="section-title" style="margin-bottom: 0.75rem;">Кратко</h2>
+      <ul class="list-check">
+        <li><strong style="color: var(--color-text)">Тип:</strong> {row.kind}</li>
+        <li><strong style="color: var(--color-text)">Цена (ориентир):</strong> {row.priceRubPerMonth}</li>
+        <li><strong style="color: var(--color-text)">Реклама:</strong> {row.ads}</li>
+      </ul>
+    </div>
+
+    {
+      isSeriesCast ? (
+        <>
+          <div class="highlight-panel" style="margin-top: 1.75rem;">
+            <div class="highlight-panel__inner">
+              <h2 class="section-title" style="margin:0 0 0.5rem;">
+                SeriesCast — выделенная альтернатива
+              </h2>
+              <p style="margin:0;color:var(--color-muted);font-size:0.98rem;max-width:44rem;">
+                Триал без привязки карты: регистрация, подтверждение почты, подключение бота в Telegram — см. скриншоты ниже.
+              </p>
+              <p style="margin:0.85rem 0 0;font-size:0.95rem;color:var(--color-muted);">
+                <strong style="color:var(--color-text);">Триал:</strong> {SeriesCastOffer.summaryLine()}
+              </p>
+              <div class="btn-row" style="margin-top:1rem;">
+                <a class="btn btn--primary" href={SeriesCastOffer.siteUrl} rel="noopener noreferrer" target="_blank">
+                  Открыть seriescast.ru
+                </a>
+                <a class="btn btn--ghost" href="/seriescast">
+                  Подробная статья про SeriesCast
+                </a>
+              </div>
+            </div>
+          </div>
+          <SeriesCastInstruction
+            intro="Пошагово: как на сайте seriescast.ru пройти регистрацию, подтвердить e-mail и подключить Telegram-бота для пробного доступа."
+          />
+        </>
+      ) : null
+    }
+
+    <p style="margin-top: 2rem;">
+      <a href="/alternativa" style="color: var(--accent); font-weight: 600;">Все альтернативы →</a>
+    </p>
+  </section>
+</BaseLayout>
+
+<style>
+  .alt-hero-top {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    margin-bottom: 0.5rem;
+  }
+  .alt-hero-eyebrow {
+    margin: 0;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+  }
+  .alt-facts {
+    margin-top: 0;
+  }
+</style>

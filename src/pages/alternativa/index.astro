@@ -1,0 +1,97 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { BrandMarkRegistry, StreamingMarketCatalog, type MarketGroup } from "../../data/StreamingMarket";
+import BrandMark from "../../components/BrandMark.astro";
+import { AlternativaPageModel } from "../../data/AlternativaPageModel";
+
+const title = "Все альтернативы Kinopub — сервисы и ссылки | kinopubapp.ru";
+const description =
+  "Список онлайн-кинотеатров и сервисов для сравнения с Kinopub: от Кинопоиска и Netflix до SeriesCast и Lampa. У каждого — отдельная страница с ценой и ссылкой.";
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  name: title,
+  description,
+  url: "https://kinopubapp.ru/alternativa/",
+};
+
+const groups: MarketGroup[] = ["paid_official", "low_cost", "free_ad_supported"];
+
+function rowsFor(g: MarketGroup) {
+  return StreamingMarketCatalog.all.filter((r) => r.group === g);
+}
+---
+
+<BaseLayout title={title} description={description} jsonLd={jsonLd} canonicalPath="/alternativa/">
+  <section class="section hero section--tight">
+    <h1 class="hero__title">Альтернативы Kinopub</h1>
+    <p class="hero__lead">
+      Отдельная страница для каждого сервиса из сравнительной таблицы: цена, реклама, ссылка. Начните с{" "}
+      <a href="/alternativa/seriescast/" style="color: var(--accent); font-weight: 600;">SeriesCast</a> или{" "}
+      <a href="/sravnenie" style="color: var(--accent); font-weight: 600;">откройте таблицу</a>.
+    </p>
+  </section>
+
+  <section class="section" style="padding-top: 0;">
+    {
+      groups.map((g) => (
+        <div class="alt-index-group">
+          <h2 class="section-title">{AlternativaPageModel.groupTitle(g)}</h2>
+          <ul class="alt-index-list">
+            {rowsFor(g).map((row) => {
+              const mark = BrandMarkRegistry.resolve(row.id);
+              return (
+                <li>
+                  <a class="alt-index-link" href={`/alternativa/${row.id}/`}>
+                    <BrandMark mark={mark} size="sm" />
+                    <span class="alt-index-name">{row.name}</span>
+                    <span class="alt-index-meta">{row.priceRubPerMonth}</span>
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      ))
+    }
+  </section>
+</BaseLayout>
+
+<style>
+  .alt-index-group {
+    margin-bottom: 2.5rem;
+  }
+  .alt-index-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.5rem;
+    max-width: 40rem;
+  }
+  .alt-index-link {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    padding: 0.55rem 0.65rem;
+    border-radius: 0.75rem;
+    border: 1px solid var(--color-border);
+    background: var(--color-surface);
+    text-decoration: none;
+    color: var(--color-text);
+    transition: background 0.12s ease;
+  }
+  .alt-index-link:hover {
+    background: var(--color-surface-strong);
+  }
+  .alt-index-name {
+    flex: 1;
+    font-weight: 600;
+    font-size: 0.95rem;
+  }
+  .alt-index-meta {
+    font-size: 0.8rem;
+    color: var(--color-muted);
+  }
+</style>
