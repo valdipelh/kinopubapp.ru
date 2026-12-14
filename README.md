@@ -1,4 +1,4 @@
-# kinopubapp.ru
+# kinopubapp.kinohubhd.com
 
 <p align="center">
   <img src="logo/Кинопаб.webp" alt="Kinopub — логотип" width="280" />
@@ -84,5 +84,5 @@ npm run build
 
 ---
 
-**Домен:** [kinopubapp.ru](https://kinopubapp.ru)  
+**Домен:** [kinopubAPP](https://kinopubapp.kinohubhd.com)  
 **Стек:** Astro · TypeScript · статический HTML/CSS.
